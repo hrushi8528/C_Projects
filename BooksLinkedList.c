@@ -2,74 +2,76 @@
 #include<stdlib.h>
 #include<string.h>
 
-struct s_book {
+struct Book {
     char title[32];
     int numPages;
-    struct s_book *next;
+    struct Book *next;
 };
 
-typedef struct s_book Book;
+typedef struct Book Book;
 
-Book *first;
-int totalBooks;
+Book *head;
 
 void addBook(char *title, int pages){
-    Book *p;
-    if(!first){
-        p = malloc(sizeof(Book));
-        totalBooks++;
-        memset(p, 0, sizeof(Book));
-        strncpy(p->title, title, 31);
-        p->numPages=pages;
-        p->next=0;
-        first=p;
+    if(head==NULL){
+        Book *temp=malloc(sizeof(Book));
+        memset(temp, 0, sizeof(Book));
+        strncpy(temp->title, title, 31);
+        temp->numPages=pages;
+        temp->next=NULL;
+        head=temp;
         return;
     }
-
-    Book *new;
-    for(p=first; p->next; p=p->next);
-    new = malloc(sizeof(Book));
-    totalBooks++;
-    memset(new, 0, sizeof(Book));
-    strncpy(new ->title, title, 31);
-    new->numPages=pages;
-    new->next=0;
-    p->next=new;
-
+    Book *first=NULL;
+    Book *second=head;
+    while(second!=NULL){ first=second; second=second->next; }
+    struct Book *temp=malloc(sizeof(Book));
+    memset(temp, 0, sizeof(Book));
+    strncpy(temp->title, title, 31);
+    temp->numPages=pages;
+    temp->next=NULL;
+    first->next=temp;
     return;
 }
 
-
-void listBooks(char *searchStr){
-    Book *p;
-    for(p=first; p; p=p->next){
-        if(!searchStr || !strcmp(searchStr, p->title)){
-            printf("Pages %d \t Title %s \t \n", p->numPages, p->title);
+void searchBook(char *searchStr){
+    Book *temp=head;
+        while(temp!=NULL){
+            if(!searchStr || !strcmp(searchStr, temp->title)) printf("Title: %s  Pages: %d \n", temp->title, temp->numPages);
+            temp=temp->next;
         }
-    }
-    // p=first;
-    // while(p){
-    //     if(!searchStr || !strcmp(searchStr, p->title)){
-    //         printf("Pages : %d \t Title : %s \t \n", p->numPages, p->title);
-    //     }
-    //     p=p->next;
-    // }
-    return;
+        return;
 }
 
-int main (){
-    first=0;
-    totalBooks=0;
+void removeBook(char *title){
+    struct Book* first=NULL;
+    struct Book* second=head;
+    while(second!=NULL){
+        if(!strcmp(title, second->title)) break;   
+        first=second;
+        second=second->next;
+    }                   
+    if(second==head){
+        head=second->next;
+        free(second);
+    }else {
+        first->next=second->next;
+        free(second);
+    }
+}
 
-    addBook("The Bible", 500);
-    // printf("%s\n", first->title);
 
-    addBook("Dice Man", 500);
-    // printf("%s\n", first->next->title);
+int main(){
+    
+    head = NULL;
 
-    addBook("New Man", 500);
-    printf("%s\n", first->next->next->title);
-
-    listBooks(0);
+    addBook("First Book", 100);
+    addBook("Second Book", 100);
+    addBook("Third Book", 100);
+    addBook("Fourth Book", 100);
+    searchBook(0);
+    printf("After Deletion\n");
+    removeBook("Fourth Book");
+    searchBook(0);
     return 0;
 }
