@@ -27,7 +27,7 @@ void addBook(char *title, int pages){
     }
 
     Book *new;
-    for(p=first; p->next; p++);
+    for(p=first; p->next; p=p->next);
     new = malloc(sizeof(Book));
     totalBooks++;
     memset(new, 0, sizeof(Book));
@@ -35,6 +35,26 @@ void addBook(char *title, int pages){
     new->numPages=pages;
     new->next=0;
     p->next=new;
+
+    return;
+}
+
+
+void listBooks(char *searchStr){
+    Book *p;
+    for(p=first; p; p=p->next){
+        if(!searchStr || !strcmp(searchStr, p->title)){
+            printf("Pages %d \t Title %s \t \n", p->numPages, p->title);
+        }
+    }
+    // p=first;
+    // while(p){
+    //     if(!searchStr || !strcmp(searchStr, p->title)){
+    //         printf("Pages : %d \t Title : %s \t \n", p->numPages, p->title);
+    //     }
+    //     p=p->next;
+    // }
+    return;
 }
 
 int main (){
@@ -42,9 +62,14 @@ int main (){
     totalBooks=0;
 
     addBook("The Bible", 500);
-    printf("%s\n", first->title);
+    // printf("%s\n", first->title);
 
     addBook("Dice Man", 500);
-    printf("%s\n", first->next->title);
+    // printf("%s\n", first->next->title);
+
+    addBook("New Man", 500);
+    printf("%s\n", first->next->next->title);
+
+    listBooks(0);
     return 0;
 }
