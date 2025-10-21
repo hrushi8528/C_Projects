@@ -1,2 +1,24 @@
 *.exe
 demo*
+httpd
+# Compiled binary files
+*.out
+*.o
+*.obj
+*.exe
+*.a
+*.so
+*.dll
+
+# Default GCC output
+a.out
+
+# Project-specific executables
+httpd
+
+# Logs and temp files
+*.log
+*.tmp
+
+# VS Code settings
+.vscode/
